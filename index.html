@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layanan Laboratorium Komputer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="pembuka">
+    <h1>Layanan Laboratorium Komputer</h1>
+    <p>Temukan jadwal praktikum dan bantuan laboratorium.</p>
+  </header>
+
+  <main>
+    <div class="filter" role="group" aria-label="Kategori layanan">
+      <button type="button" data-filter="semua" aria-pressed="true">Semua</button>
+      <button type="button" data-filter="akademik" aria-pressed="false">Akademik</button>
+      <button type="button" data-filter="fasilitas" aria-pressed="false">Fasilitas</button>
+      <button type="button" data-filter="dukungan" aria-pressed="false">Dukungan</button>
+    </div>
+
+    <section class="kartu-grid" aria-label="Informasi layanan">
+      <article class="kartu" data-kategori="akademik">
+        <span class="kategori">Akademik</span>
+        <h2>Jadwal praktikum</h2>
+        <p>Lihat informasi sesi praktikum yang tersedia.</p>
+      </article>
+      <article class="kartu" data-kategori="fasilitas">
+        <span class="kategori">Fasilitas</span>
+        <h2>Peminjaman ruang</h2>
+        <p>Pelajari layanan permintaan penggunaan laboratorium.</p>
+      </article>
+      <article class="kartu" data-kategori="dukungan">
+        <span class="kategori">Dukungan</span>
+        <h2>Bantuan perangkat lunak</h2>
+        <p>Cari bantuan penggunaan perangkat lunak praktikum.</p>
+      </article>
+    </section>
+
+    <div class="bawah">
+      <section class="panel">
+        <h2>Jadwal layanan</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">Layanan</th><th scope="col">Hari</th><th scope="col">Waktu</th></tr>
+          </thead>
+          <tbody>
+            <tr data-kategori="akademik"><td data-label="Layanan">Konsultasi HTML dan CSS</td><td data-label="Hari">Senin</td><td data-label="Waktu">13.00–15.00</td></tr>
+            <tr data-kategori="fasilitas"><td data-label="Layanan">Peminjaman ruang</td><td data-label="Hari">Selasa–Kamis</td><td data-label="Waktu">09.00–15.00</td></tr>
+            <tr data-kategori="dukungan"><td data-label="Layanan">Bantuan perangkat lunak</td><td data-label="Hari">Jumat</td><td data-label="Waktu">09.00–12.00</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>Formulir minat</h2>
+        <form id="formulir" novalidate>
+          <div class="dua-kolom">
+            <div class="kolom">
+              <label for="nama">Nama</label>
+              <input id="nama" name="nama" autocomplete="name" placeholder="Nama lengkap" aria-describedby="galat-nama">
+              <small id="galat-nama" class="galat"></small>
+            </div>
+            <div class="kolom">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="nama@student.ac.id" aria-describedby="galat-email">
+              <small id="galat-email" class="galat"></small>
+            </div>
+          </div>
+          <div class="kolom">
+            <label for="topik">Topik</label>
+            <select id="topik" name="topik" aria-describedby="galat-topik">
+              <option value="">Pilih topik</option>
+              <option>Konsultasi</option>
+              <option>Peminjaman ruang</option>
+              <option>Bantuan perangkat lunak</option>
+            </select>
+            <small id="galat-topik" class="galat"></small>
+          </div>
+          <div class="kolom">
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" name="pesan" rows="4" placeholder="Tuliskan kebutuhan Anda" aria-describedby="galat-pesan"></textarea>
+            <small id="galat-pesan" class="galat"></small>
+          </div>
+          <button type="submit" class="kirim">Kirim permintaan</button>
+        </form>
+        <p id="umpan-balik" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
